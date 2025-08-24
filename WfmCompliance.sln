@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WfmCompliance.Web", "src\WfmCompliance.Web.csproj", "{379FE098-F535-4990-BDFC-37567151D0F0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4AC5196C-291D-47D9-9FB5-84B7E737BF4B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WfmCompliance.Tests", "tests\WfmCompliance.Tests\WfmCompliance.Tests.csproj", "{B570CC7F-BB9D-452E-93B2-9B4BA7E2FCE7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{379FE098-F535-4990-BDFC-37567151D0F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{379FE098-F535-4990-BDFC-37567151D0F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{379FE098-F535-4990-BDFC-37567151D0F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{379FE098-F535-4990-BDFC-37567151D0F0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B570CC7F-BB9D-452E-93B2-9B4BA7E2FCE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B570CC7F-BB9D-452E-93B2-9B4BA7E2FCE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B570CC7F-BB9D-452E-93B2-9B4BA7E2FCE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B570CC7F-BB9D-452E-93B2-9B4BA7E2FCE7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B570CC7F-BB9D-452E-93B2-9B4BA7E2FCE7} = {4AC5196C-291D-47D9-9FB5-84B7E737BF4B}
+	EndGlobalSection
+EndGlobal
