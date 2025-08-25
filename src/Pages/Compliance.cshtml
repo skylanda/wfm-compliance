@@ -1,0 +1,22 @@
+@page
+@using WfmCompliance.Web.Models.ViewModels
+@inject WfmCompliance.Web.Services.ReportingService Reporting
+
+@{
+    ViewData["Title"] = "Compliance";
+    var vm = await Reporting.GetComplianceSnapshotAsync();
+}
+
+<h1>Compliance dashboard</h1>
+
+@if (vm is null)
+{
+    <p>No data yet.</p>
+}
+else
+{
+    <p>Total stores: @vm.TotalStores</p>
+    <p>Tasks due today: @vm.TasksDueToday</p>
+    <p>Tasks completed: @vm.TasksCompletedToday</p>
+    <p>Compliance rate: @vm.ComplianceRateToday%</p>
+}
