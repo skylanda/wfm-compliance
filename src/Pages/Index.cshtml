@@ -1,19 +1,99 @@
 ﻿@page
-@model IndexModel
+@model WfmCompliance.Web.Pages.IndexModel
 @{
-    ViewData["Title"] = "WFM Compliance Dashboard";
+    ViewData["Title"] = "Home";
+    var snap = Model.Snapshot;
+    var today = Model.Today;
 }
 
-<section class="text-center" style="margin: 2rem 0;">
-    <h1>WFM Task Compliance</h1>
-    <p>This is your lightweight workforce reporting demo for Currys.</p>
 
-    <div style="margin-top:1rem;">
-        <a href="/" style="text-decoration:none;border:1px solid #ccc;padding:.6rem 1rem;border-radius:.5rem;">
-            Home
-        </a>
-        <a href="/Privacy" style="text-decoration:none;border:1px solid #ccc;padding:.6rem 1rem;border-radius:.5rem;margin-left:.5rem;">
-            Privacy
-        </a>
+<div class="container py-4">
+
+    <div class="text-center mb-4">
+        <h1 class="display-5 mb-1">WFM Task Compliance</h1>
+        <p class="lead text-muted">Lightweight workforce reporting demo for Currys.</p>
     </div>
-</section>
+
+    <!-- KPIs -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Total stores</div>
+                    <div class="h3 mb-0">@snap.TotalStores</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Tasks due today</div>
+                    <div class="h3 mb-0">@snap.TasksDueToday</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Completed today</div>
+                    <div class="h3 mb-0">@snap.TasksCompletedToday</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="small text-muted mb-1">Compliance rate</div>
+                    <div class="h3 mb-0">@snap.ComplianceRateToday%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="row g-3">
+        <div class="col-md-3">
+            <a class="text-decoration-none" asp-page="/Compliance">
+                <div class="card h-100 hover-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Compliance dashboard</h5>
+                        <p class="card-text text-muted small">Today’s snapshot & KPIs.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="text-decoration-none" asp-page="/Tasks">
+                <div class="card h-100 hover-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Tasks due (@today.ToString("yyyy-MM-dd"))</h5>
+                        <p class="card-text text-muted small">Filter by store/task and review status.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="text-decoration-none" asp-page="/Leaderboard">
+                <div class="card h-100 hover-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Leaderboard</h5>
+                        <p class="card-text text-muted small">Best-performing stores over a range.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a class="text-decoration-none" href="/export/tasks">
+                <div class="card h-100 hover-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Export CSV</h5>
+                        <p class="card-text text-muted small">Download today’s tasks.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

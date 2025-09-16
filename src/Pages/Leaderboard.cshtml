@@ -1,0 +1,47 @@
+@page "/leaderboard"
+@using WfmCompliance.Web.Services
+@using WfmCompliance.Web.Models.ViewModels
+@inject ReportingService Reporting
+
+@{
+    ViewData["Title"] = "Leaderboard";
+    var to = DateOnly.FromDateTime(DateTime.UtcNow.Date);
+    var from = to.AddDays(-6);
+    var rows = await Reporting.GetStoreLeaderboardAsync(from, to);
+}
+
+<h1>Store compliance (last 7 days)</h1>
+<p class="text-muted">Window: @from – @to</p>
+
+@if (!rows.Any())
+{
+    <div class="alert alert-info">No data in the last 7 days.</div>
+}
+else
+{
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Store</th>
+            <th>Region</th>
+            <th class="text-end">Due</th>
+            <th class="text-end">Completed</th>
+            <th class="text-end">Missed</th>
+            <th class="text-end">Compliance</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var r in rows)
+    {
+        <tr>
+            <td>@r.Store</td>
+            <td>@r.Region</td>
+            <td class="text-end">@r.Due</td>
+            <td class="text-end">@r.Completed</td>
+            <td class="text-end">@r.Missed</td>
+            <td class="text-end fw-bold">@r.CompliancePercent%</td>
+        </tr>
+    }
+    </tbody>
+</table>
+}
