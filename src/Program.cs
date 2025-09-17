@@ -22,6 +22,7 @@ var app = builder.Build();
 // Pipeline
 if (!app.Environment.IsDevelopment())
 {
+    // In production, use the error handler page and enable HSTS for stricter HTTPS
     app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
@@ -29,9 +30,12 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
+// Map Razor Pages endpoints (conventional handlers in /Pages)
 app.MapRazorPages();
 
 // ===== CSV export: today's tasks (safe CSV + no tracking) =====
+// Minimal API that returns a CSV snapshot of tasks due today across all stores.
+// Escapes values for CSV safety and uses AsNoTracking for read performance.
 app.MapGet("/export/tasks", async (AppDbContext db) =>
 {
     static string Csv(string? s) => "\"" + (s ?? string.Empty).Replace("\"", "\"\"") + "\"";
@@ -62,6 +66,8 @@ app.MapGet("/export/tasks", async (AppDbContext db) =>
 });
 
 // ===== API: mark a scheduled task as completed =====
+// Idempotent endpoint: if a completion already exists, it returns 200 OK without duplicating.
+// Attributes completion to any employee in the same store for demonstration purposes.
 app.MapPost("/api/tasks/{id:int}/complete", async (int id, AppDbContext db) =>
 {
     // Already completed? no-op
@@ -92,6 +98,7 @@ app.MapPost("/api/tasks/{id:int}/complete", async (int id, AppDbContext db) =>
 });
 
 // Auto-migrate + seed demo data on startup
+// Ensures database is up-to-date and contains realistic sample data for UI/testing.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();

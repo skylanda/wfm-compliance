@@ -4,8 +4,17 @@ using WfmCompliance.Web.Domain;
 
 namespace WfmCompliance.Web.Services;
 
+/// <summary>
+/// Seeds the database with demo data for development/testing:
+/// - Creates sample stores and employees
+/// - Adds common task types
+/// - Generates 7 days of task schedules per store and ~80% completion rate
+/// </summary>
 public class SeedingService(AppDbContext db)
 {
+    /// <summary>
+    /// Ensures the database has initial data. No-ops if stores already exist.
+    /// </summary>
     public async Task EnsureSeedAsync()
     {
         // If any stores exist, assume DB already seeded

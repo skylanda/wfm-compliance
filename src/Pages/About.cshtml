@@ -1,0 +1,36 @@
+@page
+@{
+    ViewData["Title"] = "About this demo";
+}
+
+@* Overview of the demo features, architecture, and rationale *@
+<h1 class="mb-4">About this demo</h1>
+
+<p class="lead">A lightweight WFM task compliance dashboard built in <strong>~1–2 sessions</strong> to demonstrate rapid delivery, clean data access and simple reporting UX.</p>
+
+<h2 class="h5 mt-4">What it does</h2>
+<ul>
+    <li>Seeds a sample retail dataset (stores, employees, task types, 7 days of schedules & completions).</li>
+    <li><strong>Dashboard</strong> (Compliance): today’s KPIs – total stores, tasks due, completed, and compliance %.</li>
+    <li><strong>Tasks</strong>: filterable list by store / task type / date with status (Due / Completed).</li>
+    <li><strong>Leaderboard</strong>: ranks stores by compliance % over a chosen date range.</li>
+    <li><strong>CSV Export</strong>: one-click download of today’s tasks for ad-hoc analysis.</li>
+</ul>
+
+<h2 class="h5 mt-4">How it’s built</h2>
+<ul>
+    <li><strong>ASP.NET Core Razor Pages</strong> with DI and a thin <code>ReportingService</code> layer.</li>
+    <li><strong>EF Core + SQLite</strong>: migrations, Auto-migrate on startup, and deterministic seeding.</li>
+    <li><strong>Queryable reporting</strong>: aggregation via LINQ grouped counts (due/completed/missed).</li>
+    <li><strong>Production habits</strong> demonstrated: clear ViewModels, small endpoints (<code>/export/tasks</code>), bootstrap UI, and a simple layout refactor.</li>
+</ul>
+
+<h2 class="h5 mt-4">Signals for the role</h2>
+<ul>
+    <li>Can take a fuzzy requirement (“quick compliance reporting”) and ship a <em>coherent</em> vertical slice quickly.</li>
+    <li>Comfortable with data modelling, seeding, and surfacing readable metrics/KPIs.</li>
+    <li>Understands maintainable boundaries: Pages ↔ Service ↔ DbContext, ViewModels only at the edges.</li>
+    <li>Pragmatic UX: clear filters, sane defaults, and export to unblock stakeholders.</li>
+</ul>
+
+<p class="text-muted mt-4 small">Note: this is intentionally small—easy to extend with authentication, write APIs, charts, role-based views, etc.</p>

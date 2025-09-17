@@ -7,34 +7,57 @@ using WfmCompliance.Web.Domain;
 
 namespace WfmCompliance.Web.Pages;
 
+/// <summary>
+/// Tasks page that lists scheduled tasks for a selected date, with filters and a complete action.
+/// </summary>
 public class TasksModel : PageModel
 {
     private readonly AppDbContext _db;
     public TasksModel(AppDbContext db) => _db = db;
 
+    /// <summary>Optional filter: restrict to a specific store.</summary>
     [BindProperty(SupportsGet = true)]
     public int? StoreId { get; set; }
 
+    /// <summary>Optional filter: restrict to a specific task type.</summary>
     [BindProperty(SupportsGet = true)]
     public int? TaskTypeId { get; set; }
 
+    /// <summary>Date to show schedules for. Defaults to today (UTC).</summary>
     [BindProperty(SupportsGet = true)]
     public DateOnly Date { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow.Date);
 
+    /// <summary>Dropdown options for stores.</summary>
     public List<SelectListItem> Stores { get; private set; } = new();
+
+    /// <summary>Dropdown options for task types.</summary>
     public List<SelectListItem> TaskTypes { get; private set; } = new();
+
+    /// <summary>Rows to render in the table.</summary>
     public List<TaskRow> Rows { get; private set; } = new();
 
+    /// <summary>
+    /// View model for a single row in the tasks table.
+    /// </summary>
     public class TaskRow
     {
+        /// <summary>Identifier of the schedule row.</summary>
         public int ScheduleId { get; set; }
+        /// <summary>Name of the store.</summary>
         public string StoreName { get; set; } = "";
+        /// <summary>Name of the task type.</summary>
         public string TaskName { get; set; } = "";
+        /// <summary>Due by time in local display format.</summary>
         public TimeOnly DueBy { get; set; }
+        /// <summary>Whether the task has a completion record.</summary>
         public bool IsCompleted { get; set; }
+        /// <summary>Completion timestamp (UTC) if completed.</summary>
         public DateTime? CompletedAtUtc { get; set; }
     }
 
+    /// <summary>
+    /// GET: load filters and rows for the selected date and filters.
+    /// </summary>
     public async Task OnGetAsync()
     {
         await LoadFilters();
@@ -91,7 +114,9 @@ public class TasksModel : PageModel
         }).ToList();
     }
 
-    // POST: mark a schedule as complete
+    /// <summary>
+    /// POST: marks a schedule as completed (idempotent), then redirects back preserving the filters.
+    /// </summary>
     public async Task<IActionResult> OnPostCompleteAsync(int scheduleId)
     {
         var routeValues = new { StoreId, TaskTypeId, Date };

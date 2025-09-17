@@ -4,12 +4,17 @@ using WfmCompliance.Web.Models.ViewModels;
 
 namespace WfmCompliance.Web.Services;
 
+/// <summary>
+/// Read-only reporting queries for compliance snapshots, task lists, and leaderboards.
+/// </summary>
 public class ReportingService
 {
     private readonly AppDbContext db;
     public ReportingService(AppDbContext db) => this.db = db;
 
-    // --- Dashboard snapshot (used by /Compliance) ---
+    /// <summary>
+    /// Computes a simple dashboard snapshot for today: total stores, tasks due/completed, and compliance rate.
+    /// </summary>
     public async Task<ComplianceDashboardViewModel> GetComplianceSnapshotAsync()
     {
         var today = DateOnly.FromDateTime(DateTime.UtcNow.Date);
@@ -31,6 +36,10 @@ public class ReportingService
 // --- Tasks due list (used by /Tasks) ---
 public record TaskDueRow(int TaskScheduleId, string Store, string Task, TimeOnly DueBy, bool IsCompleted);
 
+/// <summary>
+/// Returns tasks due on a given date, optionally filtered by store or task type.
+/// Includes store and task names via eager loading, and flags completion via an existence check.
+/// </summary>
 public async Task<List<TaskDueRow>> GetTasksDueAsync(DateOnly date, int? storeId = null, int? taskTypeId = null)
 {
     var q = db.TaskSchedules
@@ -54,7 +63,9 @@ public async Task<List<TaskDueRow>> GetTasksDueAsync(DateOnly date, int? storeId
         .ToListAsync();
 }
 
-    // --- Store leaderboard (your new method) ---
+    /// <summary>
+    /// Computes a store leaderboard between two dates (inclusive) ordered by compliance percentage.
+    /// </summary>
     public async Task<List<StoreLeaderboardRow>> GetStoreLeaderboardAsync(DateOnly from, DateOnly to)
     {
         var dueByStore = await db.TaskSchedules

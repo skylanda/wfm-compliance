@@ -1,63 +1,94 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@*
+  Pages/Shared/_Layout.cshtml
+*@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WFM Compliance</title>
+    <title>@ViewData["Title"] - WFM Task Compliance</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/WfmCompliance.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    @* Top navbar with page navigation and theme toggle *@
+    <header class="sticky-top shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">WfmCompliance.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand fw-semibold" asp-page="/Index">
+                    WFM Compliance
+                    <small class="d-block brand-subtitle">Demo</small>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topnav"
+                        aria-controls="topnav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+
+                <div class="collapse navbar-collapse" id="topnav">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item me-lg-2">
+                            <a class="nav-link @(Active("/About"))" asp-page="/About">About</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                        <li class="nav-item me-lg-2">
+                            <a class="nav-link @(Active("/Leaderboard"))" asp-page="/Leaderboard">Leaderboard</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Compliance">Compliance</a>
+                        <li class="nav-item me-lg-2">
+                            <a class="nav-link @(Active("/Compliance"))" asp-page="/Compliance">Dashboard</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Tasks">Tasks</a>
+                        <li class="nav-item me-lg-2">
+                            <a class="nav-link @(Active("/Tasks"))" asp-page="/Tasks">Tasks</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Leaderboard">Leaderboard</a>
+                        <li class="nav-item me-lg-2">
+                            <a class="nav-link" href="/export/tasks">Export CSV</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" href="/export/tasks">Export CSV</a>
+                        <li class="nav-item ms-lg-3">
+                            <button id="themeToggle" class="btn btn-sm btn-light" type="button" title="Toggle theme">🌓</button>
                         </li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
+
+    @* Main content placeholder *@
+    <div class="container my-4">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2025 - WfmCompliance.Web - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    @* Footer *@
+    <footer class="border-top py-4 mt-auto">
+        <div class="container text-muted small">
+            &copy; @DateTime.UtcNow.Year — WFM Task Compliance demo
         </div>
     </footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // simple light/dark toggle persisted in localStorage
+        (function () {
+            const key = "pref-theme";
+            const html = document.documentElement;
+            const saved = localStorage.getItem(key);
+            if (saved) html.setAttribute("data-bs-theme", saved);
+            document.getElementById("themeToggle")?.addEventListener("click", () => {
+                const current = html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+                html.setAttribute("data-bs-theme", current);
+                localStorage.setItem(key, current);
+            });
+        })();
+    </script>
 
-    @await RenderSectionAsync("Scripts", required: false)
+    @RenderSection("Scripts", required: false)
+
+    @functions {
+        string Active(string page)
+        {
+            var path = Context?.Request?.Path.Value ?? "";
+            return string.Equals(path, page, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+        }
+    }
 </body>
 </html>

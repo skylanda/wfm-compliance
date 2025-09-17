@@ -6,7 +6,7 @@
     var today = Model.Today;
 }
 
-
+@* Landing page with KPI cards and quick navigation *@
 <div class="container py-4">
 
     <div class="text-center mb-4">
@@ -14,7 +14,7 @@
         <p class="lead text-muted">Lightweight workforce reporting demo for Currys.</p>
     </div>
 
-    <!-- KPIs -->
+    @* KPI summary for today *@
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3">
             <div class="card shadow-sm h-100">
@@ -50,7 +50,7 @@
         </div>
     </div>
 
-    <!-- Quick actions -->
+    @* Quick links to common pages *@
     <div class="row g-3">
         <div class="col-md-3">
             <a class="text-decoration-none" asp-page="/Compliance">

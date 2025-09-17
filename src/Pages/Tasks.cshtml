@@ -8,6 +8,7 @@
 
 <h1 class="mb-3">Tasks due @Model.Date.ToString("yyyy-MM-dd")</h1>
 
+@* Filter form: store, task type, and date *@
 <form method="get" class="mb-4">
     <div class="row g-2">
         <div class="col-auto">
@@ -32,11 +33,13 @@
     </div>
 </form>
 
+@* Flash message after marking complete *@
 @if (TempData["Flash"] is string msg)
 {
     <div class="alert alert-success">@msg</div>
 }
 
+@* Results table: shows due tasks and completion status *@
 <table class="table table-striped">
     <thead>
         <tr>
@@ -67,6 +70,7 @@
         <td class="text-end">
             @if (!row.IsCompleted)
             {
+                @* Post back to page handler to mark as complete *@
                 <form method="post" asp-page-handler="Complete">
                     <input type="hidden" name="scheduleId" value="@row.ScheduleId" />
                     <button type="submit" class="btn btn-success btn-sm">Mark complete</button>
